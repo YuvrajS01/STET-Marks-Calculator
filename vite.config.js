@@ -2,21 +2,18 @@ import { defineConfig } from 'vite';
 
 // Set these when building (in Coolify: Environment Variables, marked as build-time).
 //   SITE_URL                    e.g. https://stetmarks.in  (no trailing slash)
-//   GOOGLE_SITE_VERIFICATION    the content value from Google Search Console's HTML-tag method
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
-const GSV = process.env.GOOGLE_SITE_VERIFICATION || '';
 
 function seo() {
   return {
     name: 'seo',
     transformIndexHtml(html) {
       let out = html;
-      if (!GSV) out = out.replace(/^.*__GOOGLE_SITE_VERIFICATION__.*\n/m, '');
       if (!SITE_URL) {
         // Without a domain, drop tags that need an absolute URL.
         out = out.replace(/^.*(rel="canonical"|og:url|og:image"|"url": "__SITE_URL__).*\n/gm, '');
       }
-      return out.replaceAll('__SITE_URL__', SITE_URL).replaceAll('__GOOGLE_SITE_VERIFICATION__', GSV);
+      return out.replaceAll('__SITE_URL__', SITE_URL);
     },
     generateBundle() {
       const robots = ['User-agent: *', 'Allow: /'];

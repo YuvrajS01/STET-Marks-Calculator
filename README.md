@@ -19,9 +19,8 @@ npm run build      # static output in dist/
 3. Set **Build Pack** to **Dockerfile** (the `Dockerfile` in the repo root).
 4. Set **Ports Exposes** to `80`.
 5. Add your domain and deploy. Coolify handles HTTPS.
-6. Under **Environment Variables**, add these and tick **Build Variable** on each:
-   - `SITE_URL`: your full domain, e.g. `https://stetmarks.in` (used for the canonical URL, social previews and `sitemap.xml`)
-   - `GOOGLE_SITE_VERIFICATION` (optional): the `content` value from Google Search Console's HTML-tag verification
+6. Under **Environment Variables**, add `SITE_URL` with your full domain, e.g. `https://stetmarks.in`,
+   and tick **Build Variable**. It is used for the canonical URL, social previews and `sitemap.xml`.
 
 The image is a two-stage build: Node builds the static site, nginx serves it
 (see `nginx.conf`, which sets long caching for hashed assets).
@@ -29,8 +28,8 @@ The image is a two-stage build: Node builds the static site, nginx serves it
 ## Getting found on Google
 
 1. Deploy with `SITE_URL` set, then open `https://your-domain/sitemap.xml` to confirm it exists.
-2. Add the site in [Google Search Console](https://search.google.com/search-console). Verify with the HTML tag
-   (put the code in `GOOGLE_SITE_VERIFICATION` and redeploy) or with a DNS record.
+2. In [Google Search Console](https://search.google.com/search-console), verify the site. The HTML verification
+   tag is already in `index.html`'s `<head>`.
 3. Submit `sitemap.xml` under **Sitemaps**, and use **URL inspection → Request indexing** on the home page.
 4. Share the link where STET candidates gather (Telegram and WhatsApp groups, YouTube comments, forums).
    Links from other sites are what move a new page up the results.
