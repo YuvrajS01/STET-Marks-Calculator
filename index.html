@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STET Marks Calculator — check your score from the response sheet</title>
+  <meta name="description" content="Upload your Bihar STET response sheet PDF and see your marks instantly. Your file is read on your device and never uploaded." />
+  <meta name="theme-color" content="#F3F5F9" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="STET Marks Calculator home">
+      <span class="wordmark-dot" aria-hidden="true"></span>STET Marks
+    </a>
+    <span class="topbar-note">Private: your PDF stays on this device</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Your STET score, counted straight from your response sheet.</h1>
+        <p class="lede">Upload the response sheet PDF you downloaded from the BSEB portal. Every answer that matches the answer key is counted, question by question.</p>
+        <p class="lede-hi" lang="hi">रिस्पॉन्स शीट अपलोड करें और अपने अंक तुरंत देखें।</p>
+
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="application/pdf,.pdf" />
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 16V4m0 0l-5 5m5-5l5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="drop-text">
+            <strong id="drop-title">Choose response sheet PDF</strong>
+            <span id="drop-sub">or drop the file here</span>
+          </span>
+        </label>
+        <p class="error" id="error" role="alert"></p>
+      </div>
+
+      <figure class="sheet" aria-label="Answer sheet">
+        <div class="sheet-head">
+          <div class="score" id="score" aria-live="polite">
+            <span class="score-num" id="score-num">—</span>
+            <span class="score-of" id="score-of">/ 150</span>
+          </div>
+          <p class="score-label" id="score-label">Your marks will appear here</p>
+        </div>
+        <div class="grid" id="grid" role="group" aria-label="Questions"></div>
+        <figcaption class="legend">
+          <span><i class="b b-correct"></i>Correct</span>
+          <span><i class="b b-wrong"></i>Wrong</span>
+          <span><i class="b b-skipped"></i>Not attempted</span>
+        </figcaption>
+        <p class="detail" id="detail" aria-live="polite"></p>
+      </figure>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="candidate" id="candidate"></div>
+
+      <div class="panel-row">
+        <div class="panel">
+          <h2>Summary</h2>
+          <dl class="tally">
+            <div><dt>Correct</dt><dd class="t-correct" id="n-correct"></dd></div>
+            <div><dt>Wrong</dt><dd class="t-wrong" id="n-wrong"></dd></div>
+            <div><dt>Not attempted</dt><dd id="n-skipped"></dd></div>
+            <div><dt>Accuracy</dt><dd id="n-accuracy"></dd></div>
+          </dl>
+        </div>
+
+        <div class="panel">
+          <h2>By section</h2>
+          <div class="sections" id="sections"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Marking scheme</h2>
+          <div class="marking">
+            <label>Marks for each correct answer
+              <input type="number" id="plus" value="1" min="0" step="0.25" inputmode="decimal" />
+            </label>
+            <label>Marks cut for each wrong answer
+              <input type="number" id="minus" value="0" min="0" step="0.25" inputmode="decimal" />
+            </label>
+          </div>
+          <p class="hint">STET has no negative marking. Change these only if your exam's rules differ.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="list-head">
+          <h2>Questions</h2>
+          <div class="filters" id="filters" role="radiogroup" aria-label="Show questions">
+            <button type="button" role="radio" aria-checked="true" data-f="all">All</button>
+            <button type="button" role="radio" aria-checked="false" data-f="correct">Correct</button>
+            <button type="button" role="radio" aria-checked="false" data-f="wrong">Wrong</button>
+            <button type="button" role="radio" aria-checked="false" data-f="skipped">Not attempted</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Q.</th><th scope="col">Question code</th><th scope="col">You marked</th><th scope="col">Answer key</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button type="button" class="again" id="again">Check another response sheet</button>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="v-title">
+    <div class="v-head">
+      <div class="v-heading">
+        <h2 id="v-title">Question</h2>
+        <span class="v-code" id="v-code"></span>
+      </div>
+      <button type="button" class="v-close" id="v-close" aria-label="Close question">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="v-verdict" id="v-verdict"></p>
+    <p class="v-key">
+      <span><i class="sw sw-correct"></i>Correct answer</span>
+      <span id="v-wrong-key"><i class="sw sw-wrong"></i>Your answer</span>
+    </p>
+    <div class="v-body" id="v-body"></div>
+    <div class="v-nav">
+      <button type="button" id="v-prev">Previous</button>
+      <span id="v-pos" aria-live="polite"></span>
+      <button type="button" id="v-next">Next</button>
+    </div>
+  </dialog>
+
+  <footer class="foot">
+    <p>Your PDF is read inside your browser. Nothing is uploaded or stored.</p>
+    <p>An independent tool, not affiliated with the Bihar School Examination Board. Always confirm with the official result.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
