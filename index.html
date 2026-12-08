@@ -3,10 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>STET Marks Calculator — check your score from the response sheet</title>
-  <meta name="description" content="Upload your Bihar STET response sheet PDF and see your marks instantly. Your file is read on your device and never uploaded." />
+  <title>STET Marks Calculator 2026: Check Your Bihar STET Score from the Response Sheet</title>
+  <meta name="description" content="Free Bihar STET 2026 marks calculator. Upload your BSEB STET response sheet PDF to count your marks, check category-wise qualifying marks and review every question with the answer key. Works on mobile; your PDF never leaves your device." />
+  <link rel="canonical" href="__SITE_URL__/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#F3F5F9" />
+  <meta name="google-site-verification" content="__GOOGLE_SITE_VERIFICATION__" />
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="STET Marks Calculator" />
+  <meta property="og:title" content="STET Marks Calculator 2026: check your Bihar STET score" />
+  <meta property="og:description" content="Upload your STET response sheet PDF and see your marks, qualifying status and every question with the answer key." />
+  <meta property="og:url" content="__SITE_URL__/" />
+  <meta property="og:image" content="__SITE_URL__/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="STET Marks Calculator showing a score of 111 out of 150 on an answer-sheet grid" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "STET Marks Calculator",
+        "url": "__SITE_URL__/",
+        "description": "Calculate your Bihar STET marks from the BSEB response sheet PDF and review each question against the answer key.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a modern web browser",
+        "inLanguage": ["en", "hi"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to calculate your Bihar STET marks from the response sheet",
+        "step": [
+          { "@type": "HowToStep", "name": "Download your response sheet", "text": "Log in to the official BSEB STET portal with your application number and download the response sheet PDF." },
+          { "@type": "HowToStep", "name": "Upload it here", "text": "Choose the PDF on this page. It is read inside your browser and is never uploaded." },
+          { "@type": "HowToStep", "name": "See your marks", "text": "Your marks, section-wise score and qualifying status appear instantly. Tap any question to see it with the correct option highlighted." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How are Bihar STET marks calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Bihar STET has 150 multiple-choice questions of 1 mark each. Your raw score is the number of questions where your selected option matches the answer key. There is no negative marking." } },
+          { "@type": "Question", "name": "Is there negative marking in Bihar STET?", "acceptedAnswer": { "@type": "Answer", "text": "No. A wrong or unattempted answer scores 0. This calculator uses +1 for a correct answer and 0 otherwise by default." } },
+          { "@type": "Question", "name": "What are the qualifying marks for Bihar STET?", "acceptedAnswer": { "@type": "Answer", "text": "General: 50% (75 out of 150). BC: 45.5% (68.25). EBC: 42.5% (63.75). SC, ST, persons with disabilities and women: 40% (60)." } },
+          { "@type": "Question", "name": "Will my final STET result match this score?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. The exam is held in several shifts, and BSEB may normalise scores and revise the answer key after objections. Treat this as your raw score and confirm with the official result." } },
+          { "@type": "Question", "name": "Is my response sheet uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF is opened and read entirely inside your browser. Nothing is sent to a server or stored." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -19,9 +77,9 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <h1 id="title">Your STET score, counted straight from your response sheet.</h1>
-        <p class="lede">Upload the response sheet PDF you downloaded from the BSEB portal. Every answer that matches the answer key is counted, question by question.</p>
-        <p class="lede-hi" lang="hi">रिस्पॉन्स शीट अपलोड करें और अपने अंक तुरंत देखें।</p>
+        <h1 id="title">Check your STET marks straight from your response sheet.</h1>
+        <p class="lede">Upload the Bihar STET 2026 response sheet PDF you downloaded from the BSEB portal. Every answer that matches the answer key is counted, question by question.</p>
+        <p class="lede-hi" lang="hi">STET रिस्पॉन्स शीट अपलोड करें और अपने अंक तुरंत देखें।</p>
 
         <label class="drop" id="drop" for="file">
           <input type="file" id="file" accept="application/pdf,.pdf" />
@@ -69,6 +127,12 @@
         </div>
 
         <div class="panel">
+          <h2>Qualifying marks</h2>
+          <ul class="qualify" id="qualify"></ul>
+          <p class="hint">Raw score against the official qualifying percentages. Your final result may change after normalisation.</p>
+        </div>
+
+        <div class="panel">
           <h2>By section</h2>
           <div class="sections" id="sections"></div>
         </div>
@@ -108,6 +172,73 @@
       </div>
 
       <button type="button" class="again" id="again">Check another response sheet</button>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">How to check your Bihar STET marks</h2>
+      <div class="guide-grid">
+        <ol class="steps">
+          <li>
+            <h3>Download your response sheet</h3>
+            <p>Log in to the official BSEB STET portal with your application number and password, and download the response sheet PDF. It lists your selected answer and the correct answer for every question.</p>
+          </li>
+          <li>
+            <h3>Upload it on this page</h3>
+            <p>Choose the PDF above. It opens inside your browser, so your details and photo are never uploaded anywhere.</p>
+          </li>
+          <li>
+            <h3>See your marks and review questions</h3>
+            <p>Your score, section-wise marks and qualifying status appear instantly. Tap any question to see it as printed, with the correct option highlighted.</p>
+          </li>
+        </ol>
+
+        <div class="guide-side">
+          <h3>STET qualifying marks</h3>
+          <table class="q-table">
+            <thead><tr><th scope="col">Category</th><th scope="col">Percent</th><th scope="col">Marks out of 150</th></tr></thead>
+            <tbody>
+              <tr><td>General</td><td>50%</td><td>75</td></tr>
+              <tr><td>BC</td><td>45.5%</td><td>68.25</td></tr>
+              <tr><td>EBC</td><td>42.5%</td><td>63.75</td></tr>
+              <tr><td>SC, ST, PwD and women</td><td>40%</td><td>60</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">Each question carries 1 mark and there is no negative marking.</p>
+        </div>
+      </div>
+
+      <div class="hi-block" lang="hi">
+        <h3>STET के अंक कैसे देखें</h3>
+        <p>BSEB STET पोर्टल से अपनी रिस्पॉन्स शीट (PDF) डाउनलोड करें और ऊपर अपलोड करें। हर सही उत्तर का 1 अंक है और गलत उत्तर पर कोई अंक नहीं कटता। आपके कुल अंक, सेक्शन के अनुसार अंक और क्वालिफाइंग स्थिति तुरंत दिख जाएगी। आपकी फ़ाइल कहीं अपलोड नहीं होती।</p>
+      </div>
+
+      <h2 class="faq-title">Questions people ask</h2>
+      <div class="faq">
+        <details>
+          <summary>How are Bihar STET marks calculated?</summary>
+          <p>Bihar STET has 150 multiple-choice questions of 1 mark each. Your raw score is the number of questions where your selected option matches the answer key. There is no negative marking.</p>
+        </details>
+        <details>
+          <summary>Is there negative marking in Bihar STET?</summary>
+          <p>No. A wrong or unattempted answer scores 0. This calculator uses +1 for a correct answer and 0 otherwise. You can change this in the marking scheme panel if you need to.</p>
+        </details>
+        <details>
+          <summary>What are the qualifying marks for Bihar STET?</summary>
+          <p>General candidates need 50% (75 out of 150), BC 45.5% (68.25), EBC 42.5% (63.75), and SC, ST, persons with disabilities and women 40% (60).</p>
+        </details>
+        <details>
+          <summary>Will my final STET result match this score?</summary>
+          <p>Not always. The exam runs in several shifts, and BSEB may normalise scores and revise the answer key after objections. Treat this as your raw score and confirm with the official result.</p>
+        </details>
+        <details>
+          <summary>Which subjects and papers does this work for?</summary>
+          <p>It is built for the standard BSEB response sheet format, which prints your selected answer and the correct answer for each question. It has been tested on Computer Science Paper 2 sheets; other subjects using the same format should work the same way.</p>
+        </details>
+        <details>
+          <summary>Is my response sheet uploaded anywhere?</summary>
+          <p>No. The PDF is opened and read entirely inside your browser. Nothing is sent to a server or stored.</p>
+        </details>
+      </div>
     </section>
   </main>
 

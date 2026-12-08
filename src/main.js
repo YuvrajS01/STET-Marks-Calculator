@@ -24,6 +24,13 @@ const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/,
 
 const STATUS_TEXT = { correct: 'Correct', wrong: 'Wrong', skipped: 'Not attempted' };
 const DEFAULT_COUNT = 150;
+// Bihar STET qualifying percentages by category.
+const QUALIFYING = [
+  ['General', 50],
+  ['BC', 45.5],
+  ['EBC', 42.5],
+  ['SC, ST, PwD, women', 40],
+];
 
 let questions = [];
 let filter = 'all';
@@ -144,6 +151,18 @@ function renderScore() {
   $('n-wrong').textContent = wrong;
   $('n-skipped').textContent = skipped;
   $('n-accuracy').textContent = correct + wrong ? `${((100 * correct) / (correct + wrong)).toFixed(1)}%` : '—';
+
+  // Qualifying marks are a share of the maximum marks.
+  const max = questions.length * plus;
+  $('qualify').innerHTML = QUALIFYING.map(([label, pct]) => {
+    const need = (max * pct) / 100;
+    const ok = score >= need;
+    const gap = need - score;
+    return `<li class="${ok ? 'q-ok' : 'q-no'}">
+      <span class="q-cat">${label}<small>${pct}% · ${fmt(need)} marks</small></span>
+      <span class="q-status">${ok ? 'Qualified' : `${fmt(Math.round(gap * 100) / 100)} short`}</span>
+    </li>`;
+  }).join('');
 
   // Group by section code, keeping the order sections first appear in.
   const sections = new Map();
