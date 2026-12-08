@@ -1,0 +1,98 @@
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">{{calc.h1}}</h1>
+        <p class="lede">{{calc.lede}}</p>
+        {{calc.altHtml}}
+
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="application/pdf,.pdf" />
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 16V4m0 0l-5 5m5-5l5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="drop-text">
+            <strong id="drop-title">{{calc.chooseTitle}}</strong>
+            <span id="drop-sub">{{calc.chooseSub}}</span>
+          </span>
+        </label>
+        <p class="error" id="error" role="alert"></p>
+      </div>
+
+      <figure class="sheet" aria-label="{{calc.sheetLabel}}">
+        <div class="sheet-head">
+          <div class="score" id="score" aria-live="polite">
+            <span class="score-num" id="score-num">—</span>
+            <span class="score-of" id="score-of">/ 150</span>
+          </div>
+          <p class="score-label" id="score-label">{{calc.marksHere}}</p>
+        </div>
+        <div class="grid" id="grid" role="group" aria-label="{{calc.questionsLabel}}"></div>
+        <figcaption class="legend">
+          <span><i class="b b-correct"></i>{{calc.legendCorrect}}</span>
+          <span><i class="b b-wrong"></i>{{calc.legendWrong}}</span>
+          <span><i class="b b-skipped"></i>{{calc.legendSkipped}}</span>
+        </figcaption>
+        <p class="detail" id="detail" aria-live="polite"></p>
+      </figure>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="candidate" id="candidate"></div>
+
+      <div class="panel-row">
+        <div class="panel">
+          <h2>{{calc.summary}}</h2>
+          <dl class="tally">
+            <div><dt>{{calc.correct}}</dt><dd class="t-correct" id="n-correct"></dd></div>
+            <div><dt>{{calc.wrong}}</dt><dd class="t-wrong" id="n-wrong"></dd></div>
+            <div><dt>{{calc.skipped}}</dt><dd id="n-skipped"></dd></div>
+            <div><dt>{{calc.accuracy}}</dt><dd id="n-accuracy"></dd></div>
+          </dl>
+        </div>
+
+        <div class="panel">
+          <h2>{{calc.qualifying}}</h2>
+          <ul class="qualify" id="qualify"></ul>
+          <p class="hint">{{calc.qualifyingHint}}</p>
+        </div>
+
+        <div class="panel">
+          <h2>{{calc.bySection}}</h2>
+          <div class="sections" id="sections"></div>
+        </div>
+
+        <div class="panel">
+          <h2>{{calc.marking}}</h2>
+          <div class="marking">
+            <label>{{calc.plus}}
+              <input type="number" id="plus" value="1" min="0" step="0.25" inputmode="decimal" />
+            </label>
+            <label>{{calc.minus}}
+              <input type="number" id="minus" value="0" min="0" step="0.25" inputmode="decimal" />
+            </label>
+          </div>
+          <p class="hint">{{calc.markingHint}}</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="list-head">
+          <h2>{{calc.questions}}</h2>
+          <div class="filters" id="filters" role="radiogroup" aria-label="{{calc.showQuestions}}">
+            <button type="button" role="radio" aria-checked="true" data-f="all">{{calc.all}}</button>
+            <button type="button" role="radio" aria-checked="false" data-f="correct">{{calc.correct}}</button>
+            <button type="button" role="radio" aria-checked="false" data-f="wrong">{{calc.wrong}}</button>
+            <button type="button" role="radio" aria-checked="false" data-f="skipped">{{calc.skipped}}</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">{{calc.colQ}}</th><th scope="col">{{calc.colCode}}</th><th scope="col">{{calc.colMarked}}</th><th scope="col">{{calc.colKey}}</th><th scope="col">{{calc.colResult}}</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button type="button" class="again" id="again">{{calc.again}}</button>
+    </section>

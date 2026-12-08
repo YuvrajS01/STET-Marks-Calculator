@@ -1,0 +1,22 @@
+  <dialog class="viewer" id="viewer" aria-labelledby="v-title">
+    <div class="v-head">
+      <div class="v-heading">
+        <h2 id="v-title">Question</h2>
+        <span class="v-code" id="v-code"></span>
+      </div>
+      <button type="button" class="v-close" id="v-close" aria-label="{{calc.close}}">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="v-verdict" id="v-verdict"></p>
+    <p class="v-key">
+      <span><i class="sw sw-correct"></i>{{calc.keyCorrect}}</span>
+      <span id="v-wrong-key"><i class="sw sw-wrong"></i>{{calc.keyYours}}</span>
+    </p>
+    <div class="v-body" id="v-body"></div>
+    <div class="v-nav">
+      <button type="button" id="v-prev">{{calc.prev}}</button>
+      <span id="v-pos" aria-live="polite"></span>
+      <button type="button" id="v-next">{{calc.next}}</button>
+    </div>
+  </dialog>
